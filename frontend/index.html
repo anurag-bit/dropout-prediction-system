@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dropout Risk Predictor</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎓 Student Dropout Risk Predictor</h1>
+      <p class="subtitle">
+        AI-powered early warning system for student success
+      </p>
+
+      <form id="predictionForm">
+        <div class="form-group">
+          <label for="age_band">Age Band:</label>
+          <select id="age_band" required>
+            <option value="0-35">0-35 years</option>
+            <option value="35-55">35-55 years</option>
+            <option value="55<=">55+ years</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="highest_education">Highest Education:</label>
+          <select id="highest_education" required>
+            <option value="No Formal quals">No Formal quals</option>
+            <option value="Lower Than A Level">Lower Than A Level</option>
+            <option value="A Level or Equivalent">A Level or Equivalent</option>
+            <option value="HE Qualification">HE Qualification</option>
+            <option value="Post Graduate Qualification">Post Graduate Qualification</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="score">Average Assignment Score (0-100):</label>
+          <input type="number" id="score" min="0" max="100" required />
+        </div>
+
+        <div class="form-group">
+          <label for="total_clicks">Total VLE Clicks:</label>
+          <input type="number" id="total_clicks" min="0" required />
+        </div>
+
+        <div class="form-group">
+          <label for="active_days">Active Days:</label>
+          <input type="number" id="active_days" min="0" required />
+        </div>
+
+        <button type="submit">🔍 Predict Risk</button>
+      </form>
+
+      <div id="result" class="result-card" style="display: none">
+        <h2>Prediction Results</h2>
+        <div id="riskLevel" class="risk-badge"></div>
+        <div class="model-results">
+          <p>
+            <strong>Logistic Regression:</strong> <span id="logReg"></span>%
+            risk
+          </p>
+          <p><strong>Random Forest:</strong> <span id="rf"></span>% risk</p>
+          <p><strong>Ensemble:</strong> <span id="ensemble"></span>% risk</p>
+        </div>
+        <div class="recommendations">
+          <h3>💡 Recommendations:</h3>
+          <ul id="recList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
